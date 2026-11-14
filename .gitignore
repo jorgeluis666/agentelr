@@ -1,0 +1,7 @@
+# Este repositorio es público: aquí no entra ningún dato ni ninguna clave.
+node_modules/
+.env*
+# Configuración local de Claude Code (rutas absolutas y permisos de cada máquina).
+.claude/
+# Notas y material con datos, si algún día hiciera falta tenerlos al lado.
+private/

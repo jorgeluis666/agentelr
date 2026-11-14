@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Mientras el demo no esté, esta página no se indexa: es un dominio de la empresa y no
+     queremos que Google guarde el borrador. Se quita el día del lanzamiento. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- El sello lo reescribe el workflow con el commit publicado: así se sabe si lo que sirve el
+     navegador es esta versión o una vieja en caché. -->
+<meta name="lr-suite-build" content="dev">
+<title>Agente IA · Lima Retail</title>
+<style>
+  :root {
+    --fondo: #f5f7fa;
+    --tarjeta: #ffffff;
+    --borde: #e6eaf0;
+    --tinta: #06132b;
+    --suave: #7b8da6;
+    --azul: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main {
+    width: 100%;
+    max-width: 440px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .marca {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--suave);
+    margin: 0 0 14px;
+  }
+  h1 { font-size: 26px; font-weight: 700; margin: 0 0 12px; }
+  p { margin: 0 0 20px; color: var(--suave); font-size: 15px; }
+  a {
+    display: inline-block;
+    color: var(--azul);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <main>
+    <p class="marca">Lima Retail</p>
+    <h1>Agente IA</h1>
+    <p>Estamos montando el demo. En unos días se podrá probar desde aquí.</p>
+    <a href="https://limaretail.com">Ir a limaretail.com</a>
+  </main>
+</body>
+</html>
