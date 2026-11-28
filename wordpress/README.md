@@ -33,9 +33,15 @@ espaciado, entrada de 18,5 px, botón azul `#2058d6` de radio 8.
 6. Publicar y mirarla en el móvil: las dos columnas del hero y las dos tarjetas de planes se apilan
    por debajo de 980 px.
 
+## Decisiones que ya están tomadas
+
+- **Sin tarifa publicada.** Los dos servicios se cotizan. En el sitio donde iría el precio va cómo
+  se cobra cada uno —cuota mensual por número, o pago único de puesta en marcha— y la sección
+  explica de qué depende el número, para que la ausencia de precio sea una razón y no un hueco.
+  Cada tarjeta cierra con su botón «Pedir cotización».
+
 ## Lo que falta antes de enseñarla
 
-- **Los precios.** Están con un rótulo de «Precio por definir» a propósito.
 - **El enlace al demo.** Cuando el agente de `agentelr.limaretail.com` conteste, el enlace
   «Probarlo por WhatsApp» del hero se cambia por el del demo. Está marcado con un comentario.
 - **La página vieja.** `limaretail.com/desarrollo-chatbot-whatsapp/` vende configuración de ManyChat
