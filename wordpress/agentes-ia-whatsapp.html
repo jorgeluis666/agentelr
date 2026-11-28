@@ -94,7 +94,10 @@ article:has(.ag-page) > .entry-title { display: none !important; }
 .ag-page .ag-chat-top strong { display: block; font-size: 14px; font-weight: 700; color: #fff; }
 .ag-page .ag-chat-top small { font-size: 11px; opacity: .72; }
 .ag-page .ag-chat-ficticio { font-size: 11px; opacity: .72; white-space: nowrap; }
-.ag-page .ag-chat { background: #eef2f7; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+/* Alto fijo: la conversación se escribe sola y, si la caja creciera con cada mensaje, el hero
+   entero daría saltos. Con el alto puesto, lo que crece se desplaza hacia arriba como en el
+   teléfono. */
+.ag-page .ag-chat { background: #eef2f7; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 430px; max-height: 430px; overflow-y: auto; justify-content: flex-end; scrollbar-width: thin; }
 .ag-page .ag-msg {
   max-width: 84%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.55;
   color: var(--ag-tinta); background: #fff; border: 1px solid var(--ag-borde);
@@ -104,7 +107,17 @@ article:has(.ag-page) > .entry-title { display: none !important; }
 .ag-page .ag-hora { display: block; font-size: 10px; color: #8a97a8; margin-top: 3px; }
 .ag-page .ag-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #0f6c37; background: #e4f7ea; border: 1px solid #bfe9cd; border-radius: 999px; padding: 5px 12px; opacity: 0; animation: ag-entra .45s ease forwards; }
 @keyframes ag-entra { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .ag-page .ag-msg, .ag-page .ag-chip { animation: none; opacity: 1; transform: none; } }
+/* Los tres puntos de «está escribiendo», que es lo que hace que la conversación parezca viva y no
+   una captura de pantalla. Van en una burbuja del agente, del mismo ancho mínimo. */
+.ag-page .ag-escribe { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; padding: 12px 14px; }
+.ag-page .ag-escribe span { width: 7px; height: 7px; border-radius: 50%; background: #9aa8ba; animation: ag-punto 1.2s infinite ease-in-out; }
+.ag-page .ag-escribe span:nth-child(2) { animation-delay: .18s; }
+.ag-page .ag-escribe span:nth-child(3) { animation-delay: .36s; }
+@keyframes ag-punto { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ag-page .ag-msg, .ag-page .ag-chip { animation: none; opacity: 1; transform: none; }
+  .ag-page .ag-escribe span { animation: none; }
+}
 
 /* Secciones */
 .ag-page .ag-sec { padding: clamp(44px, 5.5vw, 86px) 0; }
@@ -185,14 +198,17 @@ article:has(.ag-page) > .entry-title { display: none !important; }
         </div>
         <span class="ag-chat-ficticio">Conversación de ejemplo</span>
       </div>
-      <div class="ag-chat">
-        <div class="ag-msg ag-mio" style="animation-delay:.1s">Hola, vi su anuncio. ¿Hacen páginas web para restaurantes?<span class="ag-hora">9:41</span></div>
-        <div class="ag-msg" style="animation-delay:.6s">Sí. Trabajamos con restaurantes de Lima: carta digital, pedidos por WhatsApp y reservas. ¿Tu local ya tiene web o empezarías de cero?<span class="ag-hora">9:41</span></div>
-        <div class="ag-msg ag-mio" style="animation-delay:1.2s">De cero. Somos dos locales en Miraflores.<span class="ag-hora">9:42</span></div>
-        <div class="ag-msg" style="animation-delay:1.8s">Perfecto. Para dos locales conviene ver la carta y los pedidos juntos. Te propongo 30 minutos con Diego: mañana 10:00 o el jueves 16:00.<span class="ag-hora">9:42</span></div>
-        <div class="ag-msg ag-mio" style="animation-delay:2.4s">Mañana 10 está bien<span class="ag-hora">9:43</span></div>
-        <div class="ag-msg" style="animation-delay:3s">Listo, quedó agendado para mañana a las 10:00. Te llega la invitación al correo.<span class="ag-hora">9:43</span></div>
-        <div class="ag-chip" style="animation-delay:3.4s">✓ Cita agendada en el calendario</div>
+      <!-- La conversación se escribe sola (ag-chat.js, abajo). Si el visitante llega con el
+           JavaScript apagado, o pide menos animación, ve el guion entero de una vez: por eso está
+           escrito aquí y no solo en el script. -->
+      <div class="ag-chat" id="ag-chat" aria-live="polite">
+        <div class="ag-msg ag-mio">Hola, vi su anuncio. ¿Hacen páginas web para restaurantes?<span class="ag-hora">9:41</span></div>
+        <div class="ag-msg">Sí. Trabajamos con restaurantes de Lima: carta digital, pedidos por WhatsApp y reservas. ¿Tu local ya tiene web o empezarías de cero?<span class="ag-hora">9:41</span></div>
+        <div class="ag-msg ag-mio">De cero. Somos dos locales en Miraflores.<span class="ag-hora">9:42</span></div>
+        <div class="ag-msg">Perfecto. Para dos locales conviene ver la carta y los pedidos juntos. Te propongo 30 minutos con Diego: mañana 10:00 o el jueves 16:00.<span class="ag-hora">9:42</span></div>
+        <div class="ag-msg ag-mio">Mañana 10 está bien<span class="ag-hora">9:43</span></div>
+        <div class="ag-msg">Listo, quedó agendado para mañana a las 10:00. Te llega la invitación al correo.<span class="ag-hora">9:43</span></div>
+        <div class="ag-chip">✓ Cita agendada en el calendario</div>
       </div>
     </div>
   </div>
@@ -355,5 +371,89 @@ article:has(.ag-page) > .entry-title { display: none !important; }
     </div>
   </div>
 </div>
+
+<script>
+/* La conversación del hero, escribiéndose sola.
+ *
+ * El guion no se repite aquí: se lee del HTML que ya está arriba, se vacía la caja y se vuelve a
+ * escribir mensaje a mensaje, con los tres puntos de «está escribiendo» antes de cada respuesta
+ * del agente. Así, quien tenga el JavaScript apagado o pida menos animación ve el guion completo
+ * de una vez y nadie se queda sin la conversación.
+ *
+ * Arranca cuando el bloque entra en pantalla, se detiene si la pestaña pasa a segundo plano y
+ * vuelve a empezar unos segundos después del último mensaje: el banner no puede quedarse mudo
+ * para quien llega tarde.
+ */
+(function () {
+  var chat = document.getElementById('ag-chat');
+  if (!chat || chat.dataset.animado) return;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto) return;
+  chat.dataset.animado = '1';
+
+  var guion = Array.prototype.map.call(chat.children, function (el) {
+    return { clase: el.className, html: el.innerHTML, largo: el.textContent.trim().length };
+  });
+  // Se vacía en cuanto se lee el guion, no al arrancar la animación: si no, el visitante ve la
+  // conversación entera durante un instante y después empieza de cero, que es el parpadeo más
+  // feo posible. Con el JavaScript apagado esta línea no corre y el guion se queda puesto.
+  chat.innerHTML = '';
+  var relojes = [];
+  function esperar(ms) {
+    return new Promise(function (listo) { relojes.push(setTimeout(listo, ms)); });
+  }
+  function abajo() { chat.scrollTop = chat.scrollHeight; }
+  function pintar(clase, html) {
+    var d = document.createElement('div');
+    d.className = clase;
+    d.innerHTML = html;
+    chat.appendChild(d);
+    abajo();
+    return d;
+  }
+
+  async function correr() {
+    relojes.forEach(clearTimeout);
+    relojes = [];
+    chat.innerHTML = '';
+    for (var i = 0; i < guion.length; i++) {
+      var paso = guion[i];
+      var esCliente = paso.clase.indexOf('ag-mio') >= 0;
+      var esChip = paso.clase.indexOf('ag-chip') >= 0;
+      if (esChip) {
+        await esperar(600);
+      } else if (esCliente) {
+        // El cliente tarda lo que tarda en teclear; el primero entra casi de inmediato para que
+        // el banner no empiece vacío.
+        await esperar(i === 0 ? 500 : 1100 + Math.min(1000, paso.largo * 12));
+      } else {
+        await esperar(450);
+        var puntos = pintar('ag-msg ag-escribe', '<span></span><span></span><span></span>');
+        await esperar(Math.min(2000, 700 + paso.largo * 12));
+        puntos.remove();
+      }
+      pintar(paso.clase, paso.html);
+    }
+    await esperar(7000);
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', function volver() {
+        document.removeEventListener('visibilitychange', volver);
+        correr();
+      });
+    } else {
+      correr();
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    var mirón = new IntersectionObserver(function (entradas) {
+      if (entradas[0].isIntersecting) { mirón.disconnect(); correr(); }
+    }, { threshold: 0.25 });
+    mirón.observe(chat);
+  } else {
+    correr();
+  }
+})();
+</script>
 
 </div>
