@@ -33,13 +33,25 @@
 .ag-page *, .ag-page *::before, .ag-page *::after { box-sizing: border-box; }
 .ag-page .ag-caja { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 
-/* Divi encierra el contenido en un .container de 1080 px con 58 px de aire arriba. Esta página va a
-   ancho completo —como la de Nexus— y el ancho lo pone el propio bloque: las franjas de color y el
-   cierre oscuro tienen que llegar de borde a borde. Con :has() se desarma solo el contenedor que
-   lleva este bloque dentro, así que ninguna otra página del sitio se entera. En un navegador sin
-   :has() la página se ve igual, pero más estrecha: se degrada sin romperse. */
-#main-content .container:has(.ag-page) { max-width: none !important; width: 100% !important; padding: 0 !important; }
-#main-content .container:has(.ag-page) #left-area { padding: 0 !important; width: 100% !important; }
+/* ── Lo que hay que desarmarle al tema ───────────────────────────────────────
+   Las mismas cinco cosas que resuelve la página de Nexus con su propio CSS, leídas de ella. Allí
+   van atadas a su page-id; aquí van con :has(), que las ata a las páginas que lleven este bloque
+   dentro y deja el resto del sitio intacto. Donde no haya :has() —navegadores viejos— la página se
+   ve más estrecha y con la cabecera encima, pero no se rompe.
+
+   1 y 2. El contenido va dentro de un .container de 1080 px con su #left-area flotado: esta página
+          va a ancho completo y el ancho lo pone el bloque, para que las franjas de color y el
+          cierre oscuro lleguen de borde a borde.
+   3.     La cabecera de Divi es una capa superpuesta: sin bajarla al flujo mide 0 y el hero
+          arranca por debajo de ella.
+   4.     El título de la página lo imprime el tema encima del hero, y sería un titular repetido. */
+#main-content > .container:has(.ag-page) { width: 100% !important; max-width: none !important; padding: 0 !important; }
+#main-content > .container:has(.ag-page)::before { display: none; }
+#main-content > .container:has(.ag-page) #left-area { float: none !important; width: 100% !important; padding: 0 !important; }
+body:has(.ag-page) header.et-l--header { position: relative; z-index: 20; background: #141820; }
+body:has(.ag-page) header.et-l--header .diviwp-header-4 { position: relative !important; }
+body:has(.ag-page) header.et-l--header .diviwp-header-4 > .et_pb_row { position: relative !important; inset: auto !important; transform: none !important; margin-inline: auto !important; }
+article:has(.ag-page) > .entry-title { display: none !important; }
 
 /* Tipografía. Las medidas salen de la propia página de Nexus: titulares de sección a 46 px con
    peso 650 y -2,3 px de letra, antetítulo de 12 px muy espaciado, entrada de 18,5 px. */
