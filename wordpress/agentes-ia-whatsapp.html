@@ -33,6 +33,14 @@
 .ag-page *, .ag-page *::before, .ag-page *::after { box-sizing: border-box; }
 .ag-page .ag-caja { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 
+/* Divi encierra el contenido en un .container de 1080 px con 58 px de aire arriba. Esta página va a
+   ancho completo —como la de Nexus— y el ancho lo pone el propio bloque: las franjas de color y el
+   cierre oscuro tienen que llegar de borde a borde. Con :has() se desarma solo el contenedor que
+   lleva este bloque dentro, así que ninguna otra página del sitio se entera. En un navegador sin
+   :has() la página se ve igual, pero más estrecha: se degrada sin romperse. */
+#main-content .container:has(.ag-page) { max-width: none !important; width: 100% !important; padding: 0 !important; }
+#main-content .container:has(.ag-page) #left-area { padding: 0 !important; width: 100% !important; }
+
 /* Tipografía. Las medidas salen de la propia página de Nexus: titulares de sección a 46 px con
    peso 650 y -2,3 px de letra, antetítulo de 12 px muy espaciado, entrada de 18,5 px. */
 .ag-page .ag-t1, .ag-page .ag-t2 { color: var(--ag-tinta) !important; font-weight: 650 !important; letter-spacing: -0.05em !important; margin: 0 !important; }
