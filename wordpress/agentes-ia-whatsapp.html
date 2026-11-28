@@ -114,6 +114,36 @@ article:has(.ag-page) > .entry-title { display: none !important; }
 .ag-page .ag-escribe span:nth-child(2) { animation-delay: .18s; }
 .ag-page .ag-escribe span:nth-child(3) { animation-delay: .36s; }
 @keyframes ag-punto { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* La barra de escribir: hasta que alguien escribe, arriba corre la conversación de ejemplo; en
+   cuanto escribe, el ejemplo se detiene y empieza la conversación de verdad. */
+.ag-page .ag-barra { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: #fff; border-top: 1px solid var(--ag-borde); }
+.ag-page .ag-barra input {
+  flex: 1; min-width: 0; height: 42px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--ag-borde); background: #f5f7fa; color: var(--ag-tinta);
+  font-family: inherit; font-size: 14px; outline: none;
+}
+.ag-page .ag-barra input:focus { border-color: var(--ag-azul); background: #fff; }
+.ag-page .ag-barra button {
+  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--ag-verde); color: #06301a; font-size: 16px; line-height: 1;
+  display: grid; place-items: center;
+}
+.ag-page .ag-barra button:disabled { opacity: .5; cursor: default; }
+.ag-page .ag-aviso-demo { padding: 0 14px 10px; font-size: 11px; color: #8a97a8; background: #fff; text-align: center; }
+
+/* El peaje: después de la primera respuesta se piden los cuatro datos, dentro de la misma
+   conversación y no en una ventana aparte, que es lo que rompe el hilo. */
+.ag-page .ag-form { align-self: stretch; background: #fff; border: 1px solid var(--ag-borde); border-radius: 12px; padding: 14px; display: grid; gap: 8px; }
+.ag-page .ag-form p { font-size: 13px !important; color: var(--ag-texto) !important; margin: 0 0 2px !important; }
+.ag-page .ag-form input {
+  height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--ag-borde);
+  font-family: inherit; font-size: 14px; color: var(--ag-tinta); background: #fbfcfe; outline: none;
+}
+.ag-page .ag-form input:focus { border-color: var(--ag-azul); background: #fff; }
+.ag-page .ag-form button { height: 42px; border: 0; border-radius: 8px; background: var(--ag-azul); color: #fff; font-family: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.ag-page .ag-form button:disabled { opacity: .6; cursor: default; }
+.ag-page .ag-form .ag-error { font-size: 12px; color: #b3261e; }
 @media (prefers-reduced-motion: reduce) {
   .ag-page .ag-msg, .ag-page .ag-chip { animation: none; opacity: 1; transform: none; }
   .ag-page .ag-escribe span { animation: none; }
@@ -210,6 +240,11 @@ article:has(.ag-page) > .entry-title { display: none !important; }
         <div class="ag-msg">Listo, quedó agendado para mañana a las 10:00. Te llega la invitación al correo.<span class="ag-hora">9:43</span></div>
         <div class="ag-chip">✓ Cita agendada en el calendario</div>
       </div>
+      <form class="ag-barra" id="ag-barra" autocomplete="off">
+        <input id="ag-texto" type="text" maxlength="600" placeholder="Escríbele como te escribiría un cliente…" aria-label="Escribe tu mensaje al agente">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+      <p class="ag-aviso-demo">Es el agente de verdad, contestando en vivo.</p>
     </div>
   </div>
 </div>
@@ -390,6 +425,17 @@ article:has(.ag-page) > .entry-title { display: none !important; }
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (quieto) return;
   chat.dataset.animado = '1';
+  // El ejemplo es solo el cartel de entrada: en cuanto alguien escribe, se calla y deja la caja
+  // para la conversación de verdad. Quien corta es el chat, por aquí.
+  var detenido = false;
+  window.agEjemplo = {
+    detener: function () {
+      detenido = true;
+      relojes.forEach(clearTimeout);
+      relojes = [];
+      chat.innerHTML = '';
+    }
+  };
 
   var guion = Array.prototype.map.call(chat.children, function (el) {
     return { clase: el.className, html: el.innerHTML, largo: el.textContent.trim().length };
@@ -413,10 +459,12 @@ article:has(.ag-page) > .entry-title { display: none !important; }
   }
 
   async function correr() {
+    if (detenido) return;
     relojes.forEach(clearTimeout);
     relojes = [];
     chat.innerHTML = '';
     for (var i = 0; i < guion.length; i++) {
+      if (detenido) return;
       var paso = guion[i];
       var esCliente = paso.clase.indexOf('ag-mio') >= 0;
       var esChip = paso.clase.indexOf('ag-chip') >= 0;
@@ -432,6 +480,7 @@ article:has(.ag-page) > .entry-title { display: none !important; }
         await esperar(Math.min(2000, 700 + paso.largo * 12));
         puntos.remove();
       }
+      if (detenido) return;
       pintar(paso.clase, paso.html);
     }
     await esperar(7000);
@@ -453,6 +502,140 @@ article:has(.ag-page) > .entry-title { display: none !important; }
   } else {
     correr();
   }
+})();
+
+/* La conversación de verdad.
+ *
+ * Quien escribe aquí habla con el mismo agente que la agencia instala, no con un guion: la caja
+ * de texto llama a una función pública que lleva sus propios topes y el filtro de estándares.
+ * La primera respuesta es libre; a partir de ahí el servidor pide cómo contactarte, y ese es el
+ * momento en que el visitante deja de ser anónimo y entra al CRM con su conversación entera.
+ *
+ * El ejemplo animado de arriba se calla en cuanto alguien escribe la primera palabra.
+ */
+(function () {
+  var API = 'https://brfsipssqfsuoplxxcth.supabase.co/functions/v1/agente-demo';
+  var chat = document.getElementById('ag-chat');
+  var barra = document.getElementById('ag-barra');
+  var campo = document.getElementById('ag-texto');
+  if (!chat || !barra || !campo) return;
+  var boton = barra.querySelector('button');
+
+  var sesion = null;
+  try { sesion = sessionStorage.getItem('ag-sesion') || null; } catch (e) {}
+  var empezado = false, ocupado = false, formAbierto = false, pendiente = '';
+
+  function abajo() { chat.scrollTop = chat.scrollHeight; }
+  function burbuja(clase, texto) {
+    var d = document.createElement('div');
+    d.className = clase;
+    // textContent y no innerHTML: lo que escribe el visitante no se interpreta nunca como HTML.
+    d.textContent = texto;
+    chat.appendChild(d);
+    abajo();
+    return d;
+  }
+  function puntos() {
+    var d = document.createElement('div');
+    d.className = 'ag-msg ag-escribe';
+    d.innerHTML = '<span></span><span></span><span></span>';
+    chat.appendChild(d);
+    abajo();
+    return d;
+  }
+  function bloquear(si) {
+    campo.disabled = si;
+    boton.disabled = si;
+    if (!si) campo.focus();
+  }
+
+  async function pedir(cuerpo) {
+    var r = await fetch(API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(cuerpo)
+    });
+    var j = await r.json().catch(function () { return {}; });
+    if (j.sesion) {
+      sesion = j.sesion;
+      try { sessionStorage.setItem('ag-sesion', sesion); } catch (e) {}
+    }
+    return j;
+  }
+
+  async function hablar(texto) {
+    ocupado = true;
+    bloquear(true);
+    var esperando = puntos();
+    try {
+      var j = await pedir({ accion: 'hablar', sesion: sesion, texto: texto, origen: location.pathname });
+      esperando.remove();
+      if (j.necesitaDatos) { pendiente = texto; formulario(); return; }
+      burbuja('ag-msg', j.texto || 'No pude responderte ahora mismo. Escríbenos por WhatsApp y te atiende el equipo.');
+      if (j.pideDatos) formulario();
+    } catch (e) {
+      esperando.remove();
+      burbuja('ag-msg', 'Se me cayó la conexión. Escríbenos por WhatsApp y te atiende el equipo.');
+    } finally {
+      ocupado = false;
+      if (!formAbierto) bloquear(false);
+    }
+  }
+
+  function formulario() {
+    if (formAbierto) return;
+    formAbierto = true;
+    bloquear(true);
+    var f = document.createElement('form');
+    f.className = 'ag-form';
+    f.innerHTML =
+      '<p>Para seguir —y para que el equipo pueda retomar esta conversación— déjame cómo contactarte.</p>' +
+      '<input name="nombre" placeholder="Tu nombre" maxlength="120" required>' +
+      '<input name="telefono" placeholder="WhatsApp" maxlength="40" inputmode="tel" required>' +
+      '<input name="email" type="email" placeholder="Correo" maxlength="200">' +
+      '<input name="empresa" placeholder="Empresa" maxlength="200">' +
+      '<button type="submit">Seguir conversando</button>';
+    chat.appendChild(f);
+    abajo();
+    f.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var btn = f.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'Guardando…';
+      try {
+        var j = await pedir({
+          accion: 'datos', sesion: sesion,
+          nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(),
+          email: f.email.value.trim(), empresa: f.empresa.value.trim()
+        });
+        if (!j.ok) throw new Error('no se guardó');
+        f.remove();
+        formAbierto = false;
+        bloquear(false);
+        if (pendiente) { var t = pendiente; pendiente = ''; hablar(t); }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Seguir conversando';
+        var aviso = f.querySelector('.ag-error') || document.createElement('p');
+        aviso.className = 'ag-error';
+        aviso.textContent = 'Revisa el nombre y el WhatsApp: hacen falta los dos.';
+        f.appendChild(aviso);
+      }
+    });
+  }
+
+  barra.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var texto = campo.value.trim();
+    if (!texto || ocupado || formAbierto) return;
+    if (!empezado) {
+      empezado = true;
+      if (window.agEjemplo) window.agEjemplo.detener(); else chat.innerHTML = '';
+    }
+    burbuja('ag-msg ag-mio', texto);
+    campo.value = '';
+    hablar(texto);
+  });
 })();
 </script>
 
