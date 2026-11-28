@@ -1,0 +1,340 @@
+<!--
+  Landing «Agentes IA para WhatsApp» · para pegar en la página de WordPress.
+
+  Receta copiada de limaretail.com/nexus: la página no usa módulos de Divi, es un solo bloque de
+  HTML con su propio <style>. Aquí va lo mismo, con dos diferencias pensadas para que no moleste al
+  resto del sitio:
+
+    · Todo cuelga de .ag-page y ninguna regla toca etiquetas sueltas fuera de ese envoltorio.
+    · Los elementos llevan su clase propia (.ag-t1, .ag-t2, .ag-p…) para ganarle a los estilos de
+      Divi sin depender del page-id, que todavía no existe. Si aun así algo sale con la tipografía
+      del tema, añade «body.page-id-NNN » delante de la regla, como hace Nexus.
+
+  No lleva cabecera ni pie: los pone el Theme Builder de Divi, igual que en Nexus.
+  La fuente tampoco se carga: Divi ya sirve Open Sans en todo el sitio.
+-->
+<div class="ag-page">
+<style>
+.ag-page {
+  --ag-azul: #2058d6;
+  --ag-azul-oscuro: #1a46ad;
+  --ag-azul-tenue: #f3f6fd;
+  --ag-tinta: #101d35;
+  --ag-texto: #4a5a70;
+  --ag-suave: #666666;
+  --ag-borde: #e3e8f0;
+  --ag-fondo: #f7f9fc;
+  --ag-verde: #25d366;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--ag-suave);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.ag-page *, .ag-page *::before, .ag-page *::after { box-sizing: border-box; }
+.ag-page .ag-caja { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+/* Tipografía. Las medidas salen de la propia página de Nexus: titulares de sección a 46 px con
+   peso 650 y -2,3 px de letra, antetítulo de 12 px muy espaciado, entrada de 18,5 px. */
+.ag-page .ag-t1, .ag-page .ag-t2 { color: var(--ag-tinta) !important; font-weight: 650 !important; letter-spacing: -0.05em !important; margin: 0 !important; }
+.ag-page .ag-t1 { font-size: clamp(31px, 3.3vw, 49px) !important; line-height: 1.08 !important; }
+.ag-page .ag-t2 { font-size: clamp(27px, 3.1vw, 46px) !important; line-height: 1.1 !important; }
+.ag-page .ag-t3 { color: var(--ag-tinta) !important; font-size: 17px !important; font-weight: 700 !important; line-height: 1.35 !important; margin: 0 0 8px !important; }
+.ag-page p { margin: 0 !important; }
+.ag-page .ag-p { font-size: 15px; color: var(--ag-suave); }
+.ag-page .ag-entrada { font-size: clamp(16px, 1.3vw, 18.5px) !important; line-height: 1.55 !important; color: var(--ag-texto) !important; max-width: 30em; }
+.ag-page .ag-az { color: var(--ag-azul) !important; }
+.ag-page .ag-over { font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.095em !important; text-transform: uppercase; color: #355489 !important; margin: 0 0 14px !important; }
+
+/* Botones */
+.ag-page .ag-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 24px; border-radius: 8px;
+  font-size: 15px; font-weight: 650; line-height: 1.2; text-decoration: none !important;
+  border: 1px solid transparent; transition: background-color .15s ease, border-color .15s ease;
+}
+.ag-page .ag-btn-azul { background: var(--ag-azul); color: #fff !important; }
+.ag-page .ag-btn-azul:hover { background: var(--ag-azul-oscuro); color: #fff !important; }
+.ag-page .ag-btn-verde { background: var(--ag-verde); color: #06301a !important; }
+.ag-page .ag-btn-verde:hover { background: #1fbb59; color: #06301a !important; }
+.ag-page .ag-enlace { color: var(--ag-tinta) !important; font-weight: 650; font-size: 15px; text-decoration: none !important; }
+.ag-page .ag-enlace:hover { color: var(--ag-azul) !important; text-decoration: underline !important; }
+.ag-page .ag-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+
+/* Hero: dos columnas de ancho igual con el hueco de Nexus */
+.ag-page .ag-hero { padding: clamp(40px, 6vw, 92px) 0; }
+.ag-page .ag-hero-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 74px); align-items: center; }
+.ag-page .ag-hero .ag-t1 { margin: 0 0 18px !important; }
+
+/* La conversación de ejemplo. Donde Nexus enseña su tablero con «datos ficticios», aquí se enseña
+   el producto funcionando: el agente califica, ofrece dos horarios y agenda. */
+.ag-page .ag-chat-marco { border: 1px solid var(--ag-borde); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(16, 29, 53, .08); }
+.ag-page .ag-chat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ag-tinta); color: #fff; padding: 12px 16px; }
+.ag-page .ag-chat-quien { display: flex; align-items: center; gap: 10px; }
+.ag-page .ag-chat-ava { width: 30px; height: 30px; border-radius: 50%; background: var(--ag-verde); display: grid; place-items: center; color: #06301a; font-weight: 800; font-size: 12px; }
+.ag-page .ag-chat-top strong { display: block; font-size: 14px; font-weight: 700; color: #fff; }
+.ag-page .ag-chat-top small { font-size: 11px; opacity: .72; }
+.ag-page .ag-chat-ficticio { font-size: 11px; opacity: .72; white-space: nowrap; }
+.ag-page .ag-chat { background: #eef2f7; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ag-page .ag-msg {
+  max-width: 84%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.55;
+  color: var(--ag-tinta); background: #fff; border: 1px solid var(--ag-borde);
+  opacity: 0; transform: translateY(6px); animation: ag-entra .45s ease forwards;
+}
+.ag-page .ag-msg.ag-mio { align-self: flex-end; background: #d8f3c4; border-color: #c6e9ad; }
+.ag-page .ag-hora { display: block; font-size: 10px; color: #8a97a8; margin-top: 3px; }
+.ag-page .ag-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #0f6c37; background: #e4f7ea; border: 1px solid #bfe9cd; border-radius: 999px; padding: 5px 12px; opacity: 0; animation: ag-entra .45s ease forwards; }
+@keyframes ag-entra { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ag-page .ag-msg, .ag-page .ag-chip { animation: none; opacity: 1; transform: none; } }
+
+/* Secciones */
+.ag-page .ag-sec { padding: clamp(44px, 5.5vw, 86px) 0; }
+.ag-page .ag-sec-suave { background: var(--ag-fondo); border-top: 1px solid var(--ag-borde); border-bottom: 1px solid var(--ag-borde); }
+.ag-page .ag-sec-cab { max-width: 38em; margin-bottom: 34px; }
+.ag-page .ag-sec-cab .ag-p { margin-top: 14px !important; }
+.ag-page .ag-rejilla { display: grid; gap: 18px; }
+.ag-page .ag-r3 { grid-template-columns: repeat(3, 1fr); }
+.ag-page .ag-r2 { grid-template-columns: repeat(2, 1fr); }
+.ag-page .ag-tarjeta { background: #fff; border: 1px solid var(--ag-borde); border-radius: 10px; padding: 24px; }
+.ag-page .ag-tarjeta .ag-p { font-size: 14px; }
+
+/* Pasos */
+.ag-page .ag-paso { display: flex; gap: 16px; align-items: flex-start; }
+.ag-page .ag-num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--ag-azul-tenue); color: var(--ag-azul); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.ag-page .ag-paso .ag-p { font-size: 14px; }
+
+/* Planes */
+.ag-page .ag-plan { border: 1px solid var(--ag-borde); border-radius: 10px; padding: 28px; background: #fff; }
+.ag-page .ag-plan-destacado { background: var(--ag-azul-tenue); border-color: #d4e0f8; }
+.ag-page .ag-plan-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ag-page .ag-para-quien { font-size: 12px; font-weight: 700; color: var(--ag-azul); }
+.ag-page .ag-precio { font-size: 40px !important; font-weight: 800 !important; color: var(--ag-tinta) !important; letter-spacing: -0.03em; line-height: 1.1 !important; margin: 16px 0 4px !important; }
+.ag-page .ag-precio small { font-size: 14px; font-weight: 600; color: var(--ag-suave); letter-spacing: 0; }
+.ag-page .ag-pendiente { display: inline-block; font-size: 11px; font-weight: 700; color: #8a6d00; background: #fff5d6; border: 1px solid #f0e0a8; border-radius: 999px; padding: 3px 10px; }
+.ag-page .ag-lista { list-style: none !important; margin: 20px 0 0 !important; padding: 0 !important; display: grid; gap: 9px; }
+.ag-page .ag-lista li { position: relative; padding-left: 24px; font-size: 14px; line-height: 1.6; }
+.ag-page .ag-lista li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--ag-azul); }
+.ag-page .ag-comun { margin-top: 26px !important; font-size: 14px; }
+.ag-page .ag-comun strong { color: var(--ag-tinta); }
+
+/* Preguntas */
+.ag-page .ag-preg { border-top: 1px solid var(--ag-borde); padding: 20px 0; }
+.ag-page .ag-preg:last-of-type { border-bottom: 1px solid var(--ag-borde); }
+.ag-page .ag-preg .ag-p { font-size: 14px; }
+
+/* Cierre */
+.ag-page .ag-cierre { background: var(--ag-tinta); color: #c9d2e3; text-align: center; }
+.ag-page .ag-cierre .ag-t2 { color: #fff !important; }
+.ag-page .ag-cierre .ag-p { color: #c9d2e3; margin: 16px auto 28px !important; max-width: 34em; }
+.ag-page .ag-cierre .ag-acciones { justify-content: center; }
+
+@media (max-width: 980px) {
+  .ag-page .ag-hero-cols { grid-template-columns: 1fr; }
+  .ag-page .ag-r3, .ag-page .ag-r2 { grid-template-columns: 1fr; }
+  .ag-page .ag-entrada { max-width: none; }
+}
+</style>
+
+<!-- ───────────── Hero ───────────── -->
+<div class="ag-hero">
+  <div class="ag-caja ag-hero-cols">
+    <div>
+      <p class="ag-over">Agentes IA de Lima Retail</p>
+      <h1 class="ag-t1">Tu WhatsApp <span class="ag-az">responde solo</span>, y responde bien</h1>
+      <p class="ag-entrada">
+        Un agente que contesta a tus clientes en segundos, pregunta lo que hay que preguntar,
+        agenda la cita en tu calendario y deja todo anotado. Cuando no sabe algo, no lo inventa:
+        te pasa la conversación.
+      </p>
+      <div class="ag-acciones">
+        <a class="ag-btn ag-btn-azul" href="#ag-planes">Ver los dos planes</a>
+        <!-- Cuando el demo de agentelr.limaretail.com conteste, este enlace lo reemplaza. -->
+        <a class="ag-enlace" href="https://wa.me/51937409733" target="_blank" rel="noopener">Probarlo por WhatsApp ↗</a>
+      </div>
+    </div>
+
+    <div class="ag-chat-marco">
+      <div class="ag-chat-top">
+        <div class="ag-chat-quien">
+          <span class="ag-chat-ava" aria-hidden="true">IA</span>
+          <span>
+            <strong>Agente de tu negocio</strong>
+            <small>en línea · responde en segundos</small>
+          </span>
+        </div>
+        <span class="ag-chat-ficticio">Conversación de ejemplo</span>
+      </div>
+      <div class="ag-chat">
+        <div class="ag-msg ag-mio" style="animation-delay:.1s">Hola, vi su anuncio. ¿Hacen páginas web para restaurantes?<span class="ag-hora">9:41</span></div>
+        <div class="ag-msg" style="animation-delay:.6s">Sí. Trabajamos con restaurantes de Lima: carta digital, pedidos por WhatsApp y reservas. ¿Tu local ya tiene web o empezarías de cero?<span class="ag-hora">9:41</span></div>
+        <div class="ag-msg ag-mio" style="animation-delay:1.2s">De cero. Somos dos locales en Miraflores.<span class="ag-hora">9:42</span></div>
+        <div class="ag-msg" style="animation-delay:1.8s">Perfecto. Para dos locales conviene ver la carta y los pedidos juntos. Te propongo 30 minutos con Diego: mañana 10:00 o el jueves 16:00.<span class="ag-hora">9:42</span></div>
+        <div class="ag-msg ag-mio" style="animation-delay:2.4s">Mañana 10 está bien<span class="ag-hora">9:43</span></div>
+        <div class="ag-msg" style="animation-delay:3s">Listo, quedó agendado para mañana a las 10:00. Te llega la invitación al correo.<span class="ag-hora">9:43</span></div>
+        <div class="ag-chip" style="animation-delay:3.4s">✓ Cita agendada en el calendario</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Qué hace ───────────── -->
+<div class="ag-sec ag-sec-suave" id="ag-que-hace">
+  <div class="ag-caja">
+    <div class="ag-sec-cab">
+      <h2 class="ag-t2">Qué hace, en concreto</h2>
+      <p class="ag-p">No es un árbol de botones ni un «marque 1 para ventas». Lee lo que le escriben y contesta con lo que sabe de tu negocio.</p>
+    </div>
+    <div class="ag-rejilla ag-r3">
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Contesta a cualquier hora</h3>
+        <p class="ag-p">Domingo a medianoche incluido. El cliente que escribe fuera de horario recibe una respuesta útil, no un «te responderemos pronto».</p>
+      </div>
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Califica antes de pasártelo</h3>
+        <p class="ag-p">Pregunta lo que tú le digas que pregunte —rubro, tamaño, presupuesto, urgencia— y lo deja escrito en la ficha del cliente.</p>
+      </div>
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Agenda en tu calendario</h3>
+        <p class="ag-p">Ofrece horarios que de verdad tienes libres y confirma solo si la reserva salió. Nada de citas que después no existen.</p>
+      </div>
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Sabe cuándo callarse</h3>
+        <p class="ag-p">Si el cliente pide una persona, o la conversación se sale de su terreno, pasa el chat a tu equipo y deja de escribir.</p>
+      </div>
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Responde con lo tuyo</h3>
+        <p class="ag-p">Trabaja sobre la información de tu negocio. Lo que no está ahí, no se lo inventa: lo deriva.</p>
+      </div>
+      <div class="ag-tarjeta">
+        <h3 class="ag-t3">Filtro antes de enviar</h3>
+        <p class="ag-p">Cada respuesta pasa por tus reglas —tono, qué no se promete, qué no se dice de precios— antes de salir al cliente.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Cómo se pone ───────────── -->
+<div class="ag-sec" id="ag-como">
+  <div class="ag-caja">
+    <div class="ag-sec-cab">
+      <h2 class="ag-t2">Cómo se pone en marcha</h2>
+      <p class="ag-p">Lo montamos nosotros. Lo que necesitamos de tu lado es el número y media hora para contarnos cómo vendes.</p>
+    </div>
+    <div class="ag-rejilla ag-r3">
+      <div class="ag-paso">
+        <span class="ag-num">1</span>
+        <div>
+          <h3 class="ag-t3">Tu número en la API de WhatsApp</h3>
+          <p class="ag-p">Conectamos el número de tu empresa a la API oficial de WhatsApp, o configuramos uno nuevo si prefieres no tocar el actual.</p>
+        </div>
+      </div>
+      <div class="ag-paso">
+        <span class="ag-num">2</span>
+        <div>
+          <h3 class="ag-t3">Tu información y tus reglas</h3>
+          <p class="ag-p">Cargamos servicios, precios que sí se pueden decir, horarios y las reglas de qué contestar y qué derivar.</p>
+        </div>
+      </div>
+      <div class="ag-paso">
+        <span class="ag-num">3</span>
+        <div>
+          <h3 class="ag-t3">Pruebas y lo encendemos</h3>
+          <p class="ag-p">Lo pruebas en privado el tiempo que haga falta. Cuando te convence, empieza a atender; y se apaga con un botón.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Los dos servicios ───────────── -->
+<div class="ag-sec ag-sec-suave" id="ag-planes">
+  <div class="ag-caja">
+    <div class="ag-sec-cab">
+      <h2 class="ag-t2">Dos formas de tenerlo</h2>
+      <p class="ag-p">La diferencia no es cuánto agente recibes: es dónde vive y quién lo mantiene.</p>
+    </div>
+    <div class="ag-rejilla ag-r2">
+
+      <div class="ag-plan ag-plan-destacado">
+        <div class="ag-plan-fila">
+          <h3 class="ag-t3">Alquiler mensual</h3>
+          <span class="ag-para-quien">Para empezar sin infraestructura</span>
+        </div>
+        <!-- PRECIO PENDIENTE: lo define Jorge Luis. Hasta entonces el rótulo dice la verdad. -->
+        <p class="ag-precio">S/ —<small> al mes</small></p>
+        <p><span class="ag-pendiente">Precio por definir</span></p>
+        <ul class="ag-lista">
+          <li>Corre en nuestra infraestructura; tú no instalas ni mantienes nada.</li>
+          <li>Implementación incluida: conectamos el número y cargamos tu información.</li>
+          <li>Cambios de guion y de reglas cuando los pidas.</li>
+          <li>Panel para leer las conversaciones y tomar el control cuando quieras.</li>
+          <li>Un cobro al mes por número atendido.</li>
+        </ul>
+      </div>
+
+      <div class="ag-plan">
+        <div class="ag-plan-fila">
+          <h3 class="ag-t3">Instalación en tu host</h3>
+          <span class="ag-para-quien">Para empresas con equipo técnico</span>
+        </div>
+        <!-- PRECIO PENDIENTE: pago único de implementación + soporte mensual aparte. -->
+        <p class="ag-precio">S/ —<small> de implementación</small></p>
+        <p><span class="ag-pendiente">Precio por definir</span></p>
+        <ul class="ag-lista">
+          <li>El agente vive en tu servidor y en tu cuenta de WhatsApp.</li>
+          <li>Las conversaciones y los datos de tus clientes se quedan en tu casa.</li>
+          <li>Te lo entregamos funcionando, documentado y con el código a la vista.</li>
+          <li>Soporte y mejoras con un acuerdo mensual aparte, si lo quieres.</li>
+          <li>Pago único de puesta en marcha.</li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="ag-comun">
+      <strong>Los dos incluyen</strong> la base de conocimiento de tu negocio, el filtro de estándares antes de
+      cada envío, pausar el bot y tomar la conversación desde el panel, la agenda conectada a tu calendario y
+      el registro de cada cliente con su seguimiento.
+    </p>
+    <div class="ag-acciones">
+      <a class="ag-btn ag-btn-azul" href="https://wa.me/51937409733" target="_blank" rel="noopener">Consultar por mi caso ↗</a>
+      <span class="ag-p">Te decimos cuál de los dos te conviene, aunque sea el más barato.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Preguntas ───────────── -->
+<div class="ag-sec">
+  <div class="ag-caja">
+    <div class="ag-sec-cab">
+      <h2 class="ag-t2">Preguntas que siempre nos hacen</h2>
+    </div>
+    <div class="ag-preg">
+      <h3 class="ag-t3">¿Tengo que cambiar mi número de WhatsApp?</h3>
+      <p class="ag-p">No necesariamente. Un número que hoy usas en la app de WhatsApp Business se puede pasar a la API oficial, y también podemos trabajar con uno nuevo si prefieres dejar el actual como está.</p>
+    </div>
+    <div class="ag-preg">
+      <h3 class="ag-t3">¿Puedo apagarlo o contestar yo?</h3>
+      <p class="ag-p">Sí, en cualquier momento. Desde el panel se pausa el agente y la conversación pasa a una persona; el cliente ni se entera del cambio.</p>
+    </div>
+    <div class="ag-preg">
+      <h3 class="ag-t3">¿Qué pasa con mis datos?</h3>
+      <p class="ag-p">En el alquiler, las conversaciones viven en nuestra base y son tuyas: te las exportamos cuando quieras. En la instalación en tu host, no salen de tu servidor en ningún momento.</p>
+    </div>
+    <div class="ag-preg">
+      <h3 class="ag-t3">¿Y si el agente dice una tontería?</h3>
+      <p class="ag-p">Para eso está el filtro: cada respuesta se revisa contra tus reglas antes de salir, y la que no pasa se detiene y queda marcada para que la vea una persona. Además, el agente no habla de lo que no está en su base.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Cierre ───────────── -->
+<div class="ag-sec ag-cierre">
+  <div class="ag-caja">
+    <h2 class="ag-t2">Cuéntanos qué te preguntan tus clientes</h2>
+    <p class="ag-p">Con eso ya se puede ver si un agente te sirve, y cuál de los dos planes tiene sentido para tu empresa.</p>
+    <div class="ag-acciones">
+      <a class="ag-btn ag-btn-verde" href="https://wa.me/51937409733" target="_blank" rel="noopener">Hablar con Lima Retail por WhatsApp ↗</a>
+    </div>
+  </div>
+</div>
+
+</div>
