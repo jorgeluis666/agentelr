@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- La tarjeta que se ve cuando alguien pega el enlace en WhatsApp o LinkedIn. Se abre a 1200×630,
+     se le toma una captura y esa imagen es la que sube a la biblioteca de WordPress. Vive aquí, en
+     el repositorio, para poder rehacerla igual el día que cambie el titular. -->
+<title>OG · Agentes IA para WhatsApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    font-family: "Open Sans", Arial, sans-serif; background: #fff; color: #101d35;
+    display: grid; grid-template-columns: 1fr 470px; align-items: center; gap: 48px;
+    padding: 64px; position: relative;
+  }
+  /* Franja azul de la marca, abajo, como firma. */
+  body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #2058d6; }
+  .marca { font-size: 17px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #355489; margin-bottom: 22px; }
+  h1 { font-size: 62px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+  h1 span { color: #2058d6; }
+  p { margin-top: 26px; font-size: 25px; line-height: 1.4; color: #4a5a70; max-width: 15em; }
+  .url { position: absolute; left: 64px; bottom: 58px; font-size: 19px; font-weight: 700; color: #101d35; }
+  .tel { background: #eef2f7; border: 1px solid #e3e8f0; border-radius: 22px; padding: 22px; display: grid; gap: 12px; }
+  .b { font-size: 19px; line-height: 1.45; padding: 13px 16px; border-radius: 14px; background: #fff; border: 1px solid #e3e8f0; max-width: 88%; }
+  .b.mio { background: #d8f3c4; border-color: #c6e9ad; justify-self: end; }
+  .chip { justify-self: start; font-size: 15px; font-weight: 700; color: #0f6c37; background: #e4f7ea; border: 1px solid #bfe9cd; border-radius: 999px; padding: 7px 14px; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="marca">Lima Retail · Agentes IA</p>
+    <h1>Tu WhatsApp <span>responde solo</span>, y responde bien</h1>
+    <p>Contesta, califica y agenda la cita. Pruébalo con el agente de verdad.</p>
+    <div class="url">limaretail.com/agentes-ia-whatsapp</div>
+  </div>
+  <div class="tel">
+    <div class="b mio">¿Hacen páginas web para restaurantes?</div>
+    <div class="b">Sí. ¿Tu local ya tiene web o empezarías de cero?</div>
+    <div class="b mio">De cero, somos dos locales</div>
+    <div class="b">Te propongo 30 min con Diego: mañana 10:00 o jueves 16:00.</div>
+    <div class="chip">✓ Cita agendada</div>
+  </div>
+</body>
+</html>

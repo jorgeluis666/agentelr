@@ -396,6 +396,50 @@ article:has(.ag-page) > .entry-title { display: none !important; }
   </div>
 </div>
 
+<!-- Las mismas cuatro preguntas de arriba, en el formato que Google entiende: si le gustan, las
+     enseña desplegadas bajo el resultado. El texto tiene que coincidir con el visible, por eso se
+     repite aquí tal cual y no en una versión resumida. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Tengo que cambiar mi número de WhatsApp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No necesariamente. Un número que hoy usas en la app de WhatsApp Business se puede pasar a la API oficial, y también podemos trabajar con uno nuevo si prefieres dejar el actual como está."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo apagarlo o contestar yo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, en cualquier momento. Desde el panel se pausa el agente y la conversación pasa a una persona; el cliente ni se entera del cambio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa con mis datos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En el alquiler, las conversaciones viven en nuestra base y son tuyas: te las exportamos cuando quieras. En la instalación en tu host, no salen de tu servidor en ningún momento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Y si el agente dice una tontería?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para eso está el filtro: cada respuesta se revisa contra tus reglas antes de salir, y la que no pasa se detiene y queda marcada para que la vea una persona. Además, el agente no habla de lo que no está en su base."
+      }
+    }
+  ]
+}
+</script>
+
 <!-- ───────────── Cierre ───────────── -->
 <div class="ag-sec ag-cierre">
   <div class="ag-caja">
